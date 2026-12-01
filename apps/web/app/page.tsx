@@ -8,6 +8,33 @@ import { LandingDemo } from "@/components/landing-demo";
 import { LandingGuide } from "@/components/landing-guide";
 import landingImage from "../public/landing.webp";
 import "./landing.css";
+import { publicPageMetadata, siteTitle, siteDescription, siteUrl, socialImage } from "@/lib/seo";
+
+export const metadata = publicPageMetadata(siteTitle, siteDescription, "/");
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      name: "Billraklo",
+      url: `${siteUrl}/`,
+      description: siteDescription,
+      inLanguage: "en",
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: "Billraklo",
+      url: `${siteUrl}/`,
+      description: siteDescription,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      image: socialImage.url,
+      featureList: ["WhatsApp invoice collection", "Invoice detail extraction", "Client-wise bill review"],
+    },
+  ],
+};
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
 const body = Public_Sans({ subsets: ["latin"], variable: "--font-public-sans", display: "swap" });
@@ -25,6 +52,10 @@ function AccountLinks() {
 export default function Home() {
   return (
     <div id="top" className={`dd-landing ${display.variable} ${body.variable}`}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+      />
       <div className="dd-hero">
       <header className="dd-header">
         <Link href="/" className="dd-brand" aria-label="Billraklo home">

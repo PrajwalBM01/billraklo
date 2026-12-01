@@ -4,6 +4,7 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
+import { siteUrl, siteDescription, socialImage } from "@/lib/seo";
 
 const geistHeading = Geist({subsets:['latin'],variable:'--font-heading'});
 
@@ -20,8 +21,21 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Billraklo",
-  description: "Collect and organise your clients' bills.",
+  description: siteDescription,
+  applicationName: "Billraklo",
+  openGraph: {
+    type: "website",
+    siteName: "Billraklo",
+    title: "Billraklo",
+    description: siteDescription,
+    images: [socialImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [{ url: socialImage.url, alt: socialImage.alt }],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

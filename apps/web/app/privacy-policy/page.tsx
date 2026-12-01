@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { publicPageMetadata } from "@/lib/seo";
 import { cacheLife } from "next/cache";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -9,10 +9,11 @@ import { BrandLogo } from "@/components/brand-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import "./policy.css";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | Billraklo",
-  description: "How Billraklo collects, uses, stores, and handles your information, and how to request deletion.",
-};
+export const metadata = publicPageMetadata(
+  "Privacy Policy | Billraklo",
+  "How Billraklo collects, uses, stores, and handles your information, and how to request deletion.",
+  "/privacy-policy",
+);
 
 export default async function PrivacyPolicyPage() {
   "use cache";
